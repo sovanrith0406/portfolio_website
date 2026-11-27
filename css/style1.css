@@ -3278,6 +3278,91 @@ body {
   }
 }
 
+/*=================================================================*/
+/*                      SIMPLE EXPERTISE
+/*=================================================================*/
+#section-resume .expertise-grid {
+  margin-top: 60px;
+}
+
+#section-resume .expertise-title {
+  margin: 0 0 20px;
+  font-size: 20px;
+}
+
+#section-resume .expertise-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 165px;
+  padding: 24px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.025);
+  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+#section-resume .expertise-item:hover {
+  border-color: rgba(var(--primary-color-rgb), 0.35);
+  background: rgba(var(--primary-color-rgb), 0.05);
+  transform: translateY(-3px);
+}
+
+#section-resume .expertise-item img {
+  width: 58px;
+  height: 58px;
+  margin-bottom: 14px;
+  object-fit: contain;
+}
+
+#section-resume .expertise-item .de_count {
+  padding: 0;
+}
+
+#section-resume .expertise-item .de_count h3 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  line-height: 1;
+}
+
+#section-resume .expertise-item .de_count h3 span {
+  font-size: 24px;
+}
+
+#section-resume .expertise-item .de_count > span {
+  display: block;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  text-transform: none;
+}
+
+@media only screen and (max-width: 575px) {
+  #section-resume .expertise-grid {
+    margin-top: 45px;
+  }
+
+  #section-resume .expertise-item {
+    min-height: 145px;
+    padding: 20px 8px;
+  }
+
+  #section-resume .expertise-item img {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 12px;
+  }
+
+  #section-resume .expertise-item .de_count h3,
+  #section-resume .expertise-item .de_count h3 span {
+    font-size: 22px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   #works .portfolio-item,
   #works .portfolio-item .thumb img,
