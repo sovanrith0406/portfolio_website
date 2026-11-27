@@ -55,16 +55,17 @@ $(window).on('load', function() {
     });
 
     var $container = $('.portfolio-wrapper');
+    $container.isotope({
+        // options
+        itemSelector: '[class*="col-"]',
+        percentPosition: true,
+        masonry: {
+            // use element for option
+            columnWidth: '[class*="col-"]'
+        }
+    });
     $container.imagesLoaded( function() {
-      $('.portfolio-wrapper').isotope({
-          // options
-          itemSelector: '[class*="col-"]',
-          percentPosition: true,
-          masonry: {
-              // use element for option
-              columnWidth: '[class*="col-"]'
-          }
-      });
+      $container.isotope('layout');
     });
 
     var bolbyPopup = function(){
