@@ -38,33 +38,88 @@ $(window).on('load', function() {
     });
 
     /*=========================================================================
-     Isotope
+     Isotope Portfolio Filter
      =========================================================================*/
-    $('.portfolio-filter').on( 'click', 'li', function() {
-        var filterValue = $(this).attr('data-filter');
-        $container.isotope({ filter: filterValue });
-    });
-
-    // change is-checked class on buttons
-    $('.portfolio-filter').each( function( i, buttonGroup ) {
-        var $buttonGroup = $( buttonGroup );
-        $buttonGroup.on( 'click', 'li', function() {
-            $buttonGroup.find('.current').removeClass('current');
-            $( this ).addClass('current');
-        });
-    });
-
     var $container = $('.portfolio-wrapper');
+    var $portfolioItems = $container.children('.grid-item');
+    var $filterItems = $('.portfolio-filter');
+    var $mobileFilter = $('.portfolio-filter-mobile');
+    var $loadMore = $('#portfolio-load-more');
+    var $seeMore = $('#portfolio-see-more');
+    var initialVisibleItems = 6;
+    var activeFilter = '*';
+    var showAllItems = false;
+
+    function getPortfolioFilter() {
+      var $categoryItems = activeFilter === '*' ? $portfolioItems : $portfolioItems.filter(activeFilter);
+
+      return function() {
+        if (activeFilter !== '*' && !$(this).is(activeFilter)) {
+          return false;
+        }
+
+        if (activeFilter !== '*' || showAllItems) {
+          return true;
+        }
+
+        return $categoryItems.index(this) < initialVisibleItems;
+      };
+    }
+
+    function updateSeeMoreButton() {
+      var showButton = activeFilter === '*' && !showAllItems && $portfolioItems.length > initialVisibleItems;
+      $loadMore.prop('hidden', !showButton);
+      $seeMore.attr('aria-expanded', showAllItems ? 'true' : 'false');
+      $seeMore.find('.see-more-count').text('(' + ($portfolioItems.length - initialVisibleItems) + ')');
+    }
+
+    function applyPortfolioFilter(filterValue) {
+      activeFilter = filterValue || '*';
+      showAllItems = false;
+
+      $filterItems.removeClass('current').filter(function() {
+        return $(this).attr('data-filter') === activeFilter;
+      }).addClass('current').attr('aria-pressed', 'true');
+
+      $filterItems.not('.current').attr('aria-pressed', 'false');
+      $mobileFilter.val(activeFilter);
+      $container.isotope({ filter: getPortfolioFilter() });
+      updateSeeMoreButton();
+    }
+
     $container.isotope({
-        // options
-        itemSelector: '[class*="col-"]',
+        itemSelector: '.grid-item',
         percentPosition: true,
+        filter: getPortfolioFilter(),
         masonry: {
-            // use element for option
-            columnWidth: '[class*="col-"]'
+            columnWidth: '.grid-item'
         }
     });
-    $container.imagesLoaded( function() {
+
+    $filterItems.on('click', 'li', function() {
+        applyPortfolioFilter($(this).attr('data-filter'));
+    });
+
+    $filterItems.on('keydown', 'li', function(event) {
+        if (event.which === 13 || event.which === 32) {
+            event.preventDefault();
+            $(this).trigger('click');
+        }
+    });
+
+    $mobileFilter.on('change', function() {
+        applyPortfolioFilter(this.value);
+    });
+
+    $seeMore.on('click', function() {
+        showAllItems = true;
+        $container.isotope({ filter: getPortfolioFilter() });
+        updateSeeMoreButton();
+    });
+
+    updateSeeMoreButton();
+
+    $container.imagesLoaded(function() {
       $container.isotope('layout');
     });
 
@@ -200,29 +255,6 @@ $(window).on('load', function() {
       return false;
     });
 
-    /* ======= Mobile Filter ======= */
-
-    // bind filter on select change
-    $('.portfolio-filter-mobile').on( 'change', function() {
-      // get filter value from option value
-      var filterValue = this.value;
-      // use filterFn if matches value
-      filterValue = filterFns[ filterValue ] || filterValue;
-      $container.isotope({ filter: filterValue });
-    });
-
-    var filterFns = {
-      // show if number is greater than 50
-      numberGreaterThan50: function() {
-        var number = $(this).find('.number').text();
-        return parseInt( number, 10 ) > 50;
-      },
-      // show if name ends with -ium
-      ium: function() {
-        var name = $(this).find('.name').text();
-        return name.match( /ium$/ );
-      }
-    };
 });
 
 $(document).on('ready', function() {

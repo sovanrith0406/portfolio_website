@@ -2920,6 +2920,11 @@ body {
   box-shadow: 0 8px 24px rgba(var(--primary-color-rgb), 0.16);
 }
 
+#works .portfolio-filter li:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 3px;
+}
+
 #works .filter-count {
   display: inline-flex;
   align-items: center;
@@ -2958,6 +2963,55 @@ body {
 
 #works .portfolio-wrapper {
   margin: 30px 0 0;
+}
+
+#works .portfolio-load-more {
+  margin-top: 8px;
+  text-align: center;
+}
+
+#works .portfolio-load-more[hidden] {
+  display: none;
+}
+
+#works .portfolio-see-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 1px solid rgba(var(--primary-color-rgb), 0.45);
+  border-radius: 999px;
+  background: rgba(var(--primary-color-rgb), 0.1);
+  color: var(--works-text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+#works .portfolio-see-more:hover {
+  border-color: var(--primary-color);
+  background: var(--primary-color);
+  color: #07130f;
+  transform: translateY(-2px);
+}
+
+#works .portfolio-see-more:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 4px;
+}
+
+#works .see-more-count {
+  color: var(--primary-color);
+}
+
+#works .portfolio-see-more:hover .see-more-count {
+  color: inherit;
 }
 
 #works .portfolio-wrapper [class*="col-"] {
